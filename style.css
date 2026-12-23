@@ -1,0 +1,968 @@
+/* Variables */
+:root {
+    --rosaclaro: #ffefef;
+    --rosaoscuro: #ff4081;
+
+    --font-primary: 'Roboto', Arial, sans-serif;
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    --box-shadow-main: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+    --cubic-bezier: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Estilos de la barra de desplazamiento */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ffc1e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--rosaoscuro);
+    border-radius: 4px;
+    border: 1px solid #ffc1e1;
+}
+
+/* Estilos globales */
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--rosaclaro);
+    color: var(--rosaoscuro);
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: var(--rosaclaro);
+    margin-top: 70px;
+}
+
+/* Estilos de la tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--box-shadow-main);
+}
+
+thead th {
+    background-color: var(--rosaoscuro);
+    color: #fff;
+    padding: 12px 15px;
+    font-weight: bold;
+    position: relative;
+    user-select: none;
+    font-size: 1em;
+}
+
+th.sortable {
+    cursor: pointer;
+    transition: background-color var(--transition-medium);
+}
+
+th.sortable:hover {
+    background-color: #e3356f;
+}
+
+tbody {
+    background-color: #FFEBEB;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ffe5e6;
+    vertical-align: middle;
+    font-weight: normal;
+    font-size: 0.95em;
+}
+
+tr {
+    height: 50px;
+    transition: background-color 0.2s ease;
+}
+
+tr:hover:not(.completed):not(.not-paid) {
+    background-color: #ffc2d1;
+    cursor: default;
+}
+
+tr.not-paid td {
+    background-color: #ffe5e6;
+    color: #b71c1c;
+    transition: background-color var(--transition-medium), color var(--transition-medium);
+    font-weight: bold;
+}
+
+tr.completed td {
+    background-color: #e7f5e7;
+    color: #2e7d32;
+    text-decoration: line-through;
+    transition: background-color var(--transition-medium), color var(--transition-medium);
+    font-weight: bold;
+}
+
+td:nth-child(5) {
+    text-align: left !important;
+}
+
+/* Estilos de los checkboxes */
+.check-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    user-select: none;
+    margin: 0 auto;
+}
+
+.check-container input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 110%;
+    height: 100%;
+    background-color: #fff;
+    border: 2px solid var(--rosaoscuro);
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.check-container input:checked ~ .checkmark {
+    background-color: var(--rosaoscuro);
+    border-color: var(--rosaoscuro);
+}
+
+.check-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Estilos de los botones */
+.boton-inferior {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: transparent;
+    color: var(--rosaoscuro);
+    border: 2px solid var(--rosaoscuro);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+}
+
+.boton-inferior:hover {
+    transform: scale(1.025);
+    background-color: var(--rosaoscuro);
+    color: #fff;
+}
+
+button.archive-button {
+    margin-left: 2px;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-direction: row-reverse;
+}
+
+button.archive-button svg {
+    width: 25px;
+    height: 25px;
+    fill: var(--rosaoscuro);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button.archive-button:hover svg {
+    transform: scale(1.2);
+    opacity: 0.8;
+}
+
+button.edit-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    margin-top: 5px;
+    scale: 95%;
+    fill: var(--rosaoscuro);
+}
+
+.edit-button svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--rosaoscuro);
+    transition: transform 0.2s ease, fill 0.2s ease;
+}
+
+.subtract-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--rosaoscuro);
+    border: none;
+    width: 32px;
+    height: 43px;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.subtract-button svg {
+    fill: var(--rosaoscuro);
+    width: 16px;
+    height: 16px;
+}
+
+.subtract-button:hover {
+    background-color: var(--rosaoscuro);
+    transform: scale(1.025);
+    color: #fff;
+}
+
+.subtract-button:hover svg {
+    fill: #fff;
+}
+
+.next-button, .primary-button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--rosaoscuro);
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.next-button:hover, .primary-button:hover {
+    transform: scale(1.05);
+    background-color: #367c3a;
+}
+
+/* Estilos del menú principal */
+.main-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ff4081;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.menu-content {
+    display: flex;
+    align-items: center;
+}
+
+.home-icon {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    vertical-align: middle;
+}
+
+.home-icon:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.summary-text {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: white;
+}
+
+/* Elementos ocultos */
+.hidden {
+    display: none;
+}
+
+/* Estilos del asistente (wizard) */
+.wizard {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.wizard.visible {
+    opacity: 1;
+    display: flex;
+    pointer-events: auto;
+}
+
+.step {
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.step h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.step input {
+    font-size: 1.2em;
+    padding: 10px;
+    width: 80%;
+    max-width: 400px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    background: #333;
+    color: white;
+}
+
+.close-wizard {
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: white;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.close-wizard:hover {
+    color: #ff6666;
+    transform: scale(1.2);
+}
+
+/* Estilos de las celdas de estado */
+.status-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+}
+
+.left-side {
+    display: flex;
+    align-items: center;
+}
+
+.right-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilos para agregar deuda */
+#start-add-debt {
+    display: block;
+    margin: 0;
+    width: auto;
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: transparent;
+    color: var(--rosaoscuro);
+    border: 2px solid var(--rosaoscuro);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+#start-add-debt:hover {
+    transform: scale(1.025);
+    background-color: var(--rosaoscuro);
+    color: #fff;
+}
+
+/* Contenedores de botones */
+.button-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bicing-container {
+    display: flex;
+    gap: 0px;
+    border: 2px solid var(--rosaoscuro);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    height: 38.5px;
+}
+
+#bicing-button {
+    display: block;
+    margin: 0;
+    width: auto;
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: transparent;
+    color: var(--rosaoscuro);
+    border: none;
+    border-right: 2px solid var(--rosaoscuro);
+    border-radius: 0px;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+}
+
+#bicing-button:hover {
+    transform: scale(1.025);
+    background-color: var(--rosaoscuro);
+    color: #fff;
+}
+
+/* Grupo de botones */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Estilos de la lista archivada */
+.archived-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+}
+
+.archived-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 8px 8px 0px 0px;
+    border: 1px solid #ddd;
+    gap: 10px;
+}
+
+.archived-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.archived-left strong {
+    font-size: 1.1em;
+    color: #444;
+}
+
+.archived-left span {
+    font-weight: bold;
+    color: #b71c1c;
+}
+
+.archived-left em {
+    color: #666;
+    font-style: normal;
+}
+
+.archived-left small {
+    color: #999;
+    font-size: 0.85em;
+}
+
+.archived-right {
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+}
+
+.archived-right button {
+    background: #ff4081;
+    color: #fffcfc;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.archived-right button:hover {
+    background: #d8356c;
+}
+
+/* Confirmación*/
+.custom-confirmation-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .custom-confirmation {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow-main);
+    text-align: center;
+  }
+  
+  .custom-confirmation p {
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    color: var(--rosaoscuro);
+  }
+  
+  .custom-confirmation .button-group {
+    display: flex;
+    justify-content: space-around;
+  }
+  
+  .custom-confirmation .confirm-button,
+  .custom-confirmation .cancel-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .custom-confirmation .confirm-button {
+    background-color: var(--rosaoscuro);
+    color: white;
+  }
+  
+  .custom-confirmation .cancel-button {
+    background-color: #ccc;
+    color: black;
+  }
+
+  .delete-button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+  .delete-button svg {
+    fill: var(--rosaoscuro);
+    width: 23px;
+    height: 23px;
+    transition: fill 0.3s;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+}
+
+@keyframes scaleFadeIn {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+}
+
+/* Media Queries */
+@media (min-width: 500px) {
+    .archived-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 0px;
+    }
+}
+
+@media (max-width: 550px) {
+    
+    .container {
+        padding: 15px;
+        align-items: center;
+    }
+
+    .form-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    table {
+        font-size: 1em;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        align-self: center;
+    }
+
+    input, button {
+        font-size: 0.8em;
+        padding: 6px 8px;
+    }
+
+    .main-menu {
+        flex-direction: row;
+        padding: 5px 10px;
+    }
+
+    .menu-content {
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: nowrap;
+    }
+
+    .home-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .summary-text {
+        font-size: 1em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    tr {
+        height: 20px;
+    }
+
+    .archived-card {
+        width: 40%;
+        font-size: 0.75em;
+    }
+
+    th, td {
+        padding: 12px 15px;
+    }
+
+    #bicing-button {
+        width: 75%; 
+    }
+
+    .subtract-button {
+        width: 25%;
+    }
+
+    .subtract-button:hover, #bicing-button:hover, .boton-inferior:hover {
+        transform: scale(1);
+        background-color: transparent;
+        color: var(--rosaoscuro);
+    }
+
+    th.sortable:hover {
+        background-color: var(--rosaoscuro);
+    }
+    .subtract-button:hover svg {
+        fill: var(--rosaoscuro);
+    }
+
+    .boton-inferior{
+        width: 100%;
+        padding: 9px;
+        font-size: 1em;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .button-group {
+        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #start-add-debt {
+        width: 50%;
+    }
+
+    .bicing-container {
+        width: 50%;
+    }
+
+    .right-side {
+        gap: 5px;
+    }
+
+    .status-cell {
+        gap: 15px;
+    }
+}
+
+@media (min-width: 550px) {
+    #pagar-button {
+        display: none;
+    }
+}
+
+/* ---- Estilos generales de la barra de navegación ---- */
+.main-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ff4081; /* o var(--rosaoscuro) si usas variables */
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+  }
+  
+  /* La parte siempre visible: icono y resumen */
+  .menu-content {
+    display: flex;
+    align-items: center;
+  }
+  
+  .menu-item {
+    margin-right: 10px;
+  }
+  
+  .home-icon {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    vertical-align: middle;
+  }
+  
+  .home-icon:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  
+  .summary-text {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #fff;
+  }
+  
+  /* ---- Botón burger (siempre visible) ---- */
+  .menu-toggle {
+    display: block;  /* Aseguramos que se muestre siempre */
+    cursor: pointer;
+    padding: 10px;
+    margin-left: 10px;
+  }
+  
+  .menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #fff;
+    transition: all 0.3s ease;
+  }
+  
+  /* ---- Menú desplegable con enlaces ---- */
+  .menu-links {
+    list-style: none;
+    display: none; /* Oculto por defecto */
+    flex-direction: column;
+    background-color: rgba(255, 64, 129, 0.93); /* 0.5 es 50% de opacidad */    
+    position: absolute;
+    top: 100%;      /* Justo debajo de la barra de navegación */
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0;
+    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.2);
+    z-index: 101;
+  }
+  
+  .menu-links li {
+    margin: 10px 0;
+    text-align: center;
+  }
+  
+  .menu-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+  
+  .menu-links a:hover {
+    color: #ffd1e1; /* Color de hover (opcional) */
+  }
+  
+  /* Mostrar el menú desplegable cuando se active (se añade la clase "open") */
+  .main-menu.open .menu-links {
+    display: flex;
+    animation: slideInDown 0.3s forwards;
+  }
+  
+  /* ---- Animación para el despliegue ---- */
+  @keyframes slideInDown {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  
+  @media (max-width: 550px) {
+    /* Reducir el padding y usar position relative para que los elementos absolutos se posicionen respecto a .main-menu */
+    .main-menu {
+      padding: 5px 10px;
+      /* Si quitaste el space-between en desktop, aquí usaremos una distribución central */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    /* Posicionar el botón burger de forma absoluta en la esquina superior derecha */
+    .menu-toggle {
+      position: absolute;
+      left: 10px;
+      cursor: pointer;
+      padding: 5px;
+      margin: 0; /* quitamos márgenes extras */
+      z-index: 2;  /* para asegurarnos que siempre esté por encima */
+    }
+    
+    .menu-toggle span {
+      width: 20px;  /* reducimos el tamaño */
+      height: 3px;
+      margin: 3px auto;
+    }
+    
+    /* Ajustar el contenedor con el icono y el mensaje */
+    .menu-content {
+      display: flex;
+      flex-direction: column;  /* Apilar el ícono y el mensaje en dos filas */
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    
+    /* Reducir tamaño del icono de casa */
+    .menu-item img.home-icon {
+      width: 30px;
+      height: 30px;
+    }
+    
+    /* Reducir la fuente y limitar el ancho del mensaje */
+    .summary-text {
+        font-size: 1.2rem;
+        text-align: center;
+        width: 90%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        vertical-align: middle;
+    }
+  }
+  
+  /* Por defecto, se muestra la copia para desktop y se oculta la de móviles */
+.desktop-only {
+    display: block;
+  }
+  .mobile-only {
+    display: none;
+  }
+  
+  /* En móviles (por ejemplo, hasta 550px) */
+  @media (max-width: 550px) {
+    .desktop-only {
+      display: none;
+    }
+    .mobile-only {
+      display: block;
+    }
+  }
+  
